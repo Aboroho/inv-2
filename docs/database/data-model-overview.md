@@ -1,0 +1,7 @@
+# Data model overview — conceptual only; not implemented
+
+Phase 01's conceptual entities/relationships are documented in [`../architecture/domain-model.md`](../architecture/domain-model.md), with workflows and invariants in [`../architecture/domain-workflows.md`](../architecture/domain-workflows.md). This is not a Prisma schema or permission to create tables. No business schema, migrations or seed data exist yet.
+
+Potential aggregate families are identity/employee/role/grant/store scope; store/product/category/variant; inventory movement/reservation/transfer/custody/inspection/valuation; supplier/purchase/receipt; customer/order/order line/delivery outcome/return/exchange; courier booking/tracking snapshot/settlement batch/line/match/adjustment; chart account/period/journal entry/journal line/expense; attendance/leave/payroll; audit event/settings/outbox or DB-backed finite jobs.
+
+Cross-aggregate invariants include one selected fulfillment store per order; product-line delivery/return history; mutually exclusive custody buckets with reservation as an overlay; globally shared per-variant WAC; transfer neutrality; delivered-only sale/COGS; balanced posted journals; stable unique source identifiers and idempotency for provider import/posting. Resolve policy-sensitive decisions in `../decisions/OPEN-DECISIONS.md` before final constraints. Phase 02 owns actual fields/types/keys/indexes/migrations and must review generated SQL.

@@ -1,0 +1,5 @@
+# Courier integration architecture
+
+Courier provider is an adapter boundary. Internal order/fulfillment state remains authoritative and independent from provider tracking. A future provider interface should cover only verified provider capabilities: create booking, retrieve tracking/status and retrieve settlement by Payment ID where supported. Normalize external IDs/statuses with a documented mapping, preserve original raw response and immutable fetch snapshots with access/retention safeguards.
+
+Use durable requests/idempotency keys, bounded retries/timeouts, rate limits and scheduled finite sync. Distinguish provider booking success from internal dispatch, tracking return from physical return receipt, and fetched settlement from posted cash/accounting. Settlement lines match internal order identifiers; unmatched records need a review queue. One settlement can cover multiple orders. Use unique provider/source identifiers and posting idempotency to prevent duplicate finance transactions. Verify the official Steadfast docs before implementing; no endpoint contract or integration exists yet.
